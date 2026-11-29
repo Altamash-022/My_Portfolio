@@ -58,13 +58,13 @@ const defaultProfile = {
         title: 'Personal Portfolio Website',
         category: 'UI/UX Design',
         image: '',
-        liveUrl: 'https://altamash022.github.io/My_Portfolio',
+        liveUrl: 'https://altamash-022.github.io/My_Portfolio/',
         description: 'Responsive personal portfolio built with HTML, CSS, and JavaScript featuring dark/light mode, typewriter animation, and interactive skill bars.',
         tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
         highlights: [
           'Implemented dark/light theme switching and animated typewriter headline.',
           'Built clean skill-bar visualizations and responsive project cards.',
-          'Hosted on GitHub Pages at altamash022.github.io/My_Portfolio.'
+          'Hosted on GitHub Pages at altamash-022.github.io/My_Portfolio/.'
         ],
         likes: 6
       }
