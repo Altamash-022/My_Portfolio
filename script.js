@@ -715,98 +715,20 @@
       renderSentMessages();
       lucide.createIcons();
     });
-
-
-
-// --- Require PIN Before Opening Existing #customizeBtn ---
-(function () {
-  const SECRET_PIN = "1234"; // Change this to your secret PIN or password
-  const SESSION_KEY = "my_portfolio_admin_auth_v1";
-
-  const modal = document.getElementById("existingPinModal");
-  const input = document.getElementById("existingPinInput");
-  const msg = document.getElementById("existingPinMsg");
-  const submitBtn = document.getElementById("existingPinSubmitBtn");
-  const cancelBtn = document.getElementById("existingPinCancelBtn");
-
-  let pendingBtn = null;
-  let skipNextGate = false;
-
-  function openModal(btnEl) {
-    pendingBtn = btnEl;
-    msg.textContent = "";
-    input.value = "";
-    modal.classList.add("active");
-    modal.setAttribute("aria-hidden", "false");
-    setTimeout(() => input.focus(), 50);
-  }
-
-  function closeModal() {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-    pendingBtn = null;
-  }
-
-  document.addEventListener(
-    "click",
-    (e) => {
-      if (skipNextGate) {
-        skipNextGate = false;
-        return;
-      }
-      const btn = e.target.closest("#customizeBtn");
-      if (!btn) return;
-      if (sessionStorage.getItem(SESSION_KEY) === "1") return;
-
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      openModal(btn);
-    },
-    true
-  );
-
-  function verifySecret() {
-    if (input.value === SECRET_PIN) {
-      sessionStorage.setItem(SESSION_KEY, "1");
-      const target = pendingBtn;
-      closeModal();
-      if (target) {
-        skipNextGate = true;
-        target.click();
-      }
-    } else {
-      msg.textContent = "Wrong PIN or password. Try again.";
-    }
-  }
-
-  if (submitBtn) submitBtn.addEventListener("click", verifySecret);
-  if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
-  if (input) {
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") verifySecret();
-      if (e.key === "Escape") closeModal();
-    });
-  }
-})();
-
-// --- PIN Gate for Existing #customizeBtn ---
+// --- Single PIN Gate for Existing #customizeBtn ---
 (function () {
   const ADMIN_PIN = "721401"; // Change this to your secret PIN or password
   const AUTH_KEY = "portfolio_customize_pin_ok_v1";
-
   const customizeBtn = document.getElementById("customizeBtn");
   const drawer = document.getElementById("customizeDrawer");
   const lockBtn = document.getElementById("lockCustomBtn");
-
   const modal = document.getElementById("customizePinModal");
   const input = document.getElementById("customizePinInput");
   const errorEl = document.getElementById("customizePinError");
   const verifyBtn = document.getElementById("customizePinVerifyBtn");
   const cancelBtn = document.getElementById("customizePinCancelBtn");
-
   let pendingTarget = null;
   let allowNextClick = false;
-
   function openPinModal(targetEl) {
     pendingTarget = targetEl || customizeBtn;
     if (errorEl) errorEl.textContent = "";
@@ -817,7 +739,6 @@
     }
     if (input) setTimeout(() => input.focus(), 50);
   }
-
   function closePinModal() {
     if (modal) {
       modal.classList.remove("active");
@@ -825,7 +746,6 @@
     }
     pendingTarget = null;
   }
-
   document.addEventListener(
     "click",
     (e) => {
@@ -836,14 +756,12 @@
       const clickedCustomize = e.target.closest("#customizeBtn");
       if (!clickedCustomize) return;
       if (sessionStorage.getItem(AUTH_KEY) === "1") return;
-
       e.preventDefault();
       e.stopImmediatePropagation();
       openPinModal(clickedCustomize);
     },
     true
   );
-
   function verifyPin() {
     if (!input) return;
     if (input.value === ADMIN_PIN) {
@@ -858,7 +776,6 @@
       errorEl.textContent = "Invalid PIN or password. Try again.";
     }
   }
-
   if (verifyBtn) verifyBtn.addEventListener("click", verifyPin);
   if (cancelBtn) cancelBtn.addEventListener("click", closePinModal);
   if (input) {
@@ -867,7 +784,6 @@
       if (e.key === "Escape") closePinModal();
     });
   }
-
   if (lockBtn) {
     lockBtn.addEventListener("click", () => {
       sessionStorage.removeItem(AUTH_KEY);

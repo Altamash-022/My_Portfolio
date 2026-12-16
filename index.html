@@ -704,61 +704,18 @@
   <script src="script.js"></script>
 
 <!-- Admin PIN Modal -->
-<div id="adminPinModal" class="admin-modal-backdrop" aria-hidden="true">
-  <div class="admin-modal-box">
-    <h3>Admin Access</h3>
-    <p style="font-size: 0.85rem; color: #9ca3af;">Enter your secret PIN to unlock customization.</p>
-    <input type="password" id="adminPinInput" placeholder="Enter PIN" autocomplete="off" />
-    <div id="adminPinError" style="color: #f87171; font-size: 0.82rem; min-height: 18px;"></div>
-    <div class="admin-actions">
-      <button type="button" id="adminVerifyBtn" class="admin-btn admin-btn-primary">Unlock</button>
-      <button type="button" id="adminCancelPinBtn" class="admin-btn admin-btn-secondary">Cancel</button>
-    </div>
-  </div>
-</div>
 
 <!-- Admin Customize Drawer -->
-<aside id="adminCustomizeDrawer" class="admin-drawer" aria-hidden="true">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-    <h3 style="margin:0;">Customize Portfolio</h3>
-    <button type="button" id="adminLockBtn" class="admin-btn admin-btn-secondary">Lock</button>
-  </div>
 
-  <div class="admin-field">
-    <label for="cfgHeroTitle">Hero / Main Heading Text</label>
-    <input type="text" id="cfgHeroTitle" />
-  </div>
+<!-- PIN Modal for #customizeBtn -->
 
-  <div class="admin-field">
-    <label for="cfgHeroSubtitle">Hero / Intro Bio</label>
-    <textarea id="cfgHeroSubtitle" rows="3"></textarea>
-  </div>
-
-  <div class="admin-field">
-    <label for="cfgAccentColor">Accent Color</label>
-    <input type="color" id="cfgAccentColor" value="#2563eb" />
-  </div>
-
-  <div class="admin-field">
-    <label><input type="checkbox" id="cfgShowProjects" checked /> Show Projects Section</label>
-    <label><input type="checkbox" id="cfgShowCerts" checked /> Show Certificates Section</label>
-  </div>
-
-  <div class="admin-actions">
-    <button type="button" id="cfgSaveBtn" class="admin-btn admin-btn-primary">Save Changes</button>
-    <button type="button" id="cfgResetBtn" class="admin-btn admin-btn-secondary">Reset Default</button>
-  </div>
-  <p style="font-size: 0.78rem; color: #9ca3af; margin-top: 10px;">
-    Saved in this browser via localStorage.
-  </p>
-</aside>
-
+<!-- PIN Modal for #customizeBtn -->
 <!-- PIN Modal for #customizeBtn -->
 <div id="customizePinModal" class="custom-pin-backdrop" aria-hidden="true">
   <div class="custom-pin-box">
     <h3 style="margin:0 0 6px 0;">Admin Access</h3>
-    <p style="margin:0; font-size:0.85rem; color:#9ca3af;">Enter your secret PIN to open Customize.</p>
-    <input type="password" id="customizePinInput" placeholder="Enter PIN" autocomplete="off" />
+    <p style="margin:0; font-size:0.85rem; color:#9ca3af;">Enter your secret PIN or password to customize.</p>
+    <input type="password" id="customizePinInput" placeholder="Enter PIN or password" autocomplete="off" />
     <div id="customizePinError" style="color:#f87171; font-size:0.82rem; min-height:18px; margin-bottom:8px;"></div>
     <div class="custom-pin-actions">
       <button type="button" id="customizePinVerifyBtn" class="custom-pin-btn custom-pin-unlock">Unlock</button>
@@ -766,22 +723,10 @@
     </div>
   </div>
 </div>
-
-<!-- PIN Modal for #customizeBtn -->
-<div id="existingPinModal" class="existing-pin-overlay" aria-hidden="true">
-  <div class="existing-pin-card">
-    <h3 style="margin:0 0 6px 0;">Admin Access</h3>
-    <p style="margin:0; font-size:0.85rem; color:#9ca3af;">Enter your PIN or password to customize.</p>
-    <input type="password" id="existingPinInput" placeholder="Enter PIN or password" autocomplete="off" />
-    <div id="existingPinMsg" style="color:#f87171; font-size:0.82rem; min-height:18px; margin-bottom:8px;"></div>
-    <div class="existing-pin-btns">
-      <button type="button" id="existingPinSubmitBtn" class="existing-pin-btn existing-pin-submit">Unlock</button>
-      <button type="button" id="existingPinCancelBtn" class="existing-pin-btn existing-pin-cancel">Cancel</button>
-    </div>
-  </div>
-</div>
+<!-- /PIN Modal for #customizeBtn -->
 </body>
 </html>
+
 
 
 
