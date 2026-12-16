@@ -64,8 +64,7 @@
       <a href="#journey" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900">Experience</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900">Contact</a>
     </div>
-    <button type="button" id="openCustomizeBtn" class="admin-customize-btn">Customize</button>
-</header>
+    </header>
 
   <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
 
@@ -668,6 +667,7 @@
       <div class="flex gap-2 pt-2">
         <button id="saveCustomBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500">Save Changes</button>
         <button id="resetCustomBtn" type="button" class="px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-semibold">Reset</button>
+        <button id="lockCustomBtn" type="button" class="px-4 py-2.5 rounded-xl border border-rose-500/40 text-rose-500 hover:bg-rose-500/10 text-xs font-semibold">Lock</button>
       </div>
     </div>
   </div>
@@ -766,6 +766,24 @@
     </div>
   </div>
 </div>
+
+<!-- PIN Modal for #customizeBtn -->
+<div id="existingPinModal" class="existing-pin-overlay" aria-hidden="true">
+  <div class="existing-pin-card">
+    <h3 style="margin:0 0 6px 0;">Admin Access</h3>
+    <p style="margin:0; font-size:0.85rem; color:#9ca3af;">Enter your PIN or password to customize.</p>
+    <input type="password" id="existingPinInput" placeholder="Enter PIN or password" autocomplete="off" />
+    <div id="existingPinMsg" style="color:#f87171; font-size:0.82rem; min-height:18px; margin-bottom:8px;"></div>
+    <div class="existing-pin-btns">
+      <button type="button" id="existingPinSubmitBtn" class="existing-pin-btn existing-pin-submit">Unlock</button>
+      <button type="button" id="existingPinCancelBtn" class="existing-pin-btn existing-pin-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
+
+
+
+
 
