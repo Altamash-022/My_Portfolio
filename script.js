@@ -864,7 +864,7 @@ const defaultProfile = {
 
 // --- PIN Gate for Existing #customizeBtn ---
 (function () {
-  const ADMIN_PIN = "1234"; // Change this to your secret PIN
+  const ADMIN_PIN = "721401"; // Change this to your secret PIN
   const AUTH_KEY = "portfolio_customize_pin_ok_v1";
 
   const customizeBtn = document.getElementById("customizeBtn");
