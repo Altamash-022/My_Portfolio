@@ -40,3 +40,177 @@
     .caret-blink {
       animation: blinkCaret 0.9s step-end infinite;
     }
+
+/* --- Admin Customize Controls --- */
+.admin-customize-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-customize-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.admin-modal-backdrop.active {
+  display: flex;
+}
+
+.admin-modal-box {
+  background: #141824;
+  color: #f3f4f6;
+  border: 1px solid #2a3142;
+  border-radius: 12px;
+  padding: 20px;
+  width: 92%;
+  max-width: 360px;
+}
+
+.admin-modal-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #0b0e17;
+  color: #fff;
+}
+
+.admin-drawer {
+  position: fixed;
+  top: 0;
+  right: -380px;
+  width: 360px;
+  max-width: 95vw;
+  height: 100vh;
+  background: #141824;
+  color: #f3f4f6;
+  border-left: 1px solid #2a3142;
+  padding: 20px;
+  overflow-y: auto;
+  transition: right 0.25s ease;
+  z-index: 9998;
+}
+
+.admin-drawer.open {
+  right: 0;
+}
+
+.admin-field {
+  margin-bottom: 14px;
+}
+
+.admin-field label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+}
+
+.admin-field input[type="text"],
+.admin-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #0b0e17;
+  color: #fff;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.admin-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.admin-btn-secondary {
+  background: #374151;
+  color: #fff;
+}
+
+/* --- PIN Gate for #customizeBtn --- */
+.custom-pin-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.custom-pin-backdrop.active {
+  display: flex;
+}
+
+.custom-pin-box {
+  background: #141824;
+  color: #f3f4f6;
+  border: 1px solid #2a3142;
+  border-radius: 12px;
+  padding: 20px;
+  width: 92%;
+  max-width: 340px;
+}
+
+.custom-pin-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #0b0e17;
+  color: #fff;
+}
+
+.custom-pin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.custom-pin-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.custom-pin-unlock {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.custom-pin-cancel {
+  background: #374151;
+  color: #fff;
+}

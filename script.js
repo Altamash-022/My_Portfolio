@@ -715,3 +715,220 @@ const defaultProfile = {
       renderSentMessages();
       lucide.createIcons();
     });
+
+// --- Admin PIN & Customization Logic ---
+(function () {
+  const ADMIN_PIN = "721401"; // Change this to your secret PIN
+  const STORAGE_KEY = "portfolio_admin_custom_v1";
+  const AUTH_KEY = "portfolio_admin_unlocked_v1";
+
+  const openBtn = document.getElementById("openCustomizeBtn");
+  const pinModal = document.getElementById("adminPinModal");
+  const pinInput = document.getElementById("adminPinInput");
+  const pinError = document.getElementById("adminPinError");
+  const verifyBtn = document.getElementById("adminVerifyBtn");
+  const cancelPinBtn = document.getElementById("adminCancelPinBtn");
+
+  const drawer = document.getElementById("adminCustomizeDrawer");
+  const lockBtn = document.getElementById("adminLockBtn");
+  const saveBtn = document.getElementById("cfgSaveBtn");
+  const resetBtn = document.getElementById("cfgResetBtn");
+
+  const heroTitleEl = document.querySelector("main h1") || document.querySelector("h1");
+  const heroSubEl = document.querySelector("main p") || null;
+  const projectsSec = document.querySelector("#projects") || document.querySelector("[id*='project' i]");
+  const certsSec = document.querySelector("#certificates") || document.querySelector("[id*='cert' i]");
+
+  const titleInput = document.getElementById("cfgHeroTitle");
+  const subInput = document.getElementById("cfgHeroSubtitle");
+  const colorInput = document.getElementById("cfgAccentColor");
+  const showProjInput = document.getElementById("cfgShowProjects");
+  const showCertInput = document.getElementById("cfgShowCerts");
+
+  function getSavedConfig() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function applyConfig(cfg) {
+    if (cfg.heroTitle && heroTitleEl) heroTitleEl.textContent = cfg.heroTitle;
+    if (cfg.heroSubtitle && heroSubEl) heroSubEl.textContent = cfg.heroSubtitle;
+    if (cfg.accentColor) {
+      document.documentElement.style.setProperty("--accent-color", cfg.accentColor);
+      document.querySelectorAll(".admin-btn-primary").forEach(b => b.style.backgroundColor = cfg.accentColor);
+    }
+    if (projectsSec && typeof cfg.showProjects === "boolean") {
+      projectsSec.style.display = cfg.showProjects ? "" : "none";
+    }
+    if (certsSec && typeof cfg.showCerts === "boolean") {
+      certsSec.style.display = cfg.showCerts ? "" : "none";
+    }
+  }
+
+  function populateForm(cfg) {
+    if (titleInput && heroTitleEl) titleInput.value = cfg.heroTitle ?? heroTitleEl.textContent.trim();
+    if (subInput && heroSubEl) subInput.value = cfg.heroSubtitle ?? heroSubEl.textContent.trim();
+    if (colorInput) colorInput.value = cfg.accentColor ?? "#2563eb";
+    if (showProjInput) showProjInput.checked = cfg.showProjects ?? true;
+    if (showCertInput) showCertInput.checked = cfg.showCerts ?? true;
+  }
+
+  function openDrawer() {
+    populateForm(getSavedConfig());
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+
+  function openPinModal() {
+    pinError.textContent = "";
+    pinInput.value = "";
+    pinModal.classList.add("active");
+    pinModal.setAttribute("aria-hidden", "false");
+    setTimeout(() => pinInput.focus(), 50);
+  }
+
+  function closePinModal() {
+    pinModal.classList.remove("active");
+    pinModal.setAttribute("aria-hidden", "true");
+  }
+
+  // Apply saved settings on load
+  applyConfig(getSavedConfig());
+
+  if (openBtn) {
+    openBtn.addEventListener("click", () => {
+      if (sessionStorage.getItem(AUTH_KEY) === "1") {
+        openDrawer();
+      } else {
+        openPinModal();
+      }
+    });
+  }
+
+  if (verifyBtn) {
+    verifyBtn.addEventListener("click", () => {
+      if (pinInput.value === ADMIN_PIN) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        closePinModal();
+        openDrawer();
+      } else {
+        pinError.textContent = "Incorrect PIN. Try again.";
+      }
+    });
+  }
+
+  if (pinInput) {
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyBtn.click();
+    });
+  }
+
+  if (cancelPinBtn) cancelPinBtn.addEventListener("click", closePinModal);
+
+  if (lockBtn) {
+    lockBtn.addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      closeDrawer();
+    });
+  }
+
+  if (saveBtn) {
+    saveBtn.addEventListener("click", () => {
+      const nextCfg = {
+        heroTitle: titleInput ? titleInput.value : "",
+        heroSubtitle: subInput ? subInput.value : "",
+        accentColor: colorInput ? colorInput.value : "#2563eb",
+        showProjects: showProjInput ? showProjInput.checked : true,
+        showCerts: showCertInput ? showCertInput.checked : true
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextCfg));
+      applyConfig(nextCfg);
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    });
+  }
+})();
+
+// --- PIN Gate for Existing #customizeBtn ---
+(function () {
+  const ADMIN_PIN = "1234"; // Change this to your secret PIN
+  const AUTH_KEY = "portfolio_customize_pin_ok_v1";
+
+  const customizeBtn = document.getElementById("customizeBtn");
+  const modal = document.getElementById("customizePinModal");
+  const input = document.getElementById("customizePinInput");
+  const errorEl = document.getElementById("customizePinError");
+  const verifyBtn = document.getElementById("customizePinVerifyBtn");
+  const cancelBtn = document.getElementById("customizePinCancelBtn");
+
+  let pendingSourceEl = null;
+  let allowNextClick = false;
+
+  function openPinModal(sourceEl) {
+    pendingSourceEl = sourceEl || customizeBtn;
+    errorEl.textContent = "";
+    input.value = "";
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function closePinModal() {
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    pendingSourceEl = null;
+  }
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (allowNextClick) {
+        allowNextClick = false;
+        return;
+      }
+      const clickedCustomize = e.target.closest("#customizeBtn");
+      if (!clickedCustomize) return;
+      if (sessionStorage.getItem(AUTH_KEY) === "1") return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openPinModal(clickedCustomize);
+    },
+    true
+  );
+
+  function verifyPin() {
+    if (input.value === ADMIN_PIN) {
+      sessionStorage.setItem(AUTH_KEY, "1");
+      const target = pendingSourceEl;
+      closePinModal();
+      if (target) {
+        allowNextClick = true;
+        target.click();
+      }
+    } else {
+      errorEl.textContent = "Invalid PIN. Please try again.";
+    }
+  }
+
+  if (verifyBtn) verifyBtn.addEventListener("click", verifyPin);
+  if (cancelBtn) cancelBtn.addEventListener("click", closePinModal);
+  if (input) {
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
+    });
+  }
+})();
