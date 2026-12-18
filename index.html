@@ -12,6 +12,8 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./liquid-glass.css" />
+  <link rel="stylesheet" href="./responsive.css">
 </head>
 <body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300 antialiased selection:bg-indigo-500/30">
 
@@ -145,7 +147,7 @@
           <div class="grid grid-cols-3 gap-3 mb-6">
             <div class="p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800/70 text-center">
               <div id="statProjects" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">4</div>
-              <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Key Projects</div>
+              <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Projects</div>
             </div>
             <div class="p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800/70 text-center">
               <div id="statLikes" class="text-2xl font-bold text-cyan-600 dark:text-cyan-400">51</div>
@@ -179,8 +181,8 @@
     <section id="projects" class="py-16 border-t border-zinc-200 dark:border-zinc-800/80 reveal">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Selected Work</span>
-          <h2 class="text-3xl font-bold tracking-tight mt-1">Key Projects</h2>
+          <span class="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Work</span>
+          <h2 class="text-3xl font-bold tracking-tight mt-1">Projects</h2>
           <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Filter by domain, search by tech stack, inspect case studies, or add a new project live.</p>
         </div>
         <button id="openAddProjectBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-semibold hover:opacity-90 transition-opacity self-start md:self-auto">
@@ -418,7 +420,6 @@
         </div>
       </div>
 
-
     <!-- Contact Section -->
     <section id="contact" class="py-16 border-t border-zinc-200 dark:border-zinc-800/80 reveal">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -624,7 +625,8 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-        <button id="downloadResumeBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500">
+        
+        <button id="downloadResumeBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium inline-flex items-center gap-2 transition">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>Download .TXT Resume</span>
         </button>
@@ -724,9 +726,17 @@
   </div>
 </div>
 <!-- /PIN Modal for #customizeBtn -->
+  <script src="./liquid-glass.js"></script>
+  <script src="./github-readme.js"></script>
+  <script src="./project-manager.js"></script>
+      <script src="./portfolio-core.js"></script>
   <script src="./admin-customizer.js"></script>
+  <script src="./resume-manager.js"></script>
 </body>
 </html>
+
+
+
 
 
 

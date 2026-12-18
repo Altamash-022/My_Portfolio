@@ -1,11 +1,68 @@
-﻿const defaultProfile = {
-      name: 'Sk Altamash Ali',
-      role: 'AI/ML Intern | Full Stack Developer | UI Designer',
-      availability: 'Seeking AI/ML Engineer & Full Stack Engineer Internships',
-      bio: 'BCA student at The Neotia University with hands-on experience building end-to-end web applications and machine learning pipelines. Proficient in Python, Django, REST APIs, JavaScript, and Scikit-learn, with practical skills in data preprocessing, predictive modeling, responsive UI development, and cloud deployment.',
+﻿window.__syncBuiltInResumeModal = async function (modalEl) {
+  try {
+    const db = await new Promise((res, rej) => {
+      const r = indexedDB.open("PortfolioResumeDB");
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    const storeName = db.objectStoreNames.contains("resume") ? "resume" : (db.objectStoreNames[0] || null);
+    if (!storeName) return db.close();
+    const rec = await new Promise((res) => {
+      const tx = db.transaction(storeName, "readonly");
+      const req = tx.objectStore(storeName).get("active_resume");
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => res(null);
+    });
+    db.close();
+    const blob = rec?.blob instanceof Blob ? rec.blob : (rec?.data ? new Blob([rec.data], { type: "application/pdf" }) : null);
+    if (!blob || !modalEl) return;
+
+    const fileName = (rec.name || "Resume.pdf").replace(/[^\w.\-() ]+/g, "_");
+    let frame = modalEl.querySelector("#uploadedResumePdfFrame");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.id = "uploadedResumePdfFrame";
+      frame.style.cssText = "width:100%;height:420px;border:0;border-radius:12px;margin:12px 0;background:#0f172a;";
+      const dlBtn = modalEl.querySelector("button, a");
+      if (dlBtn?.parentElement) dlBtn.parentElement.before(frame);
+      else modalEl.appendChild(frame);
+    }
+    const pdfUrl = URL.createObjectURL(blob);
+    frame.src = pdfUrl;
+
+    modalEl.querySelectorAll("button, a").forEach((el) => {
+      const t = (el.textContent || "").toLowerCase();
+      if (t.includes("txt") || t.includes("download")) {
+        el.textContent = "Download PDF";
+        el.onclick = (ev) => {
+          ev.preventDefault();
+          
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName.toLowerCase().endsWith(".pdf") ? fileName : `${fileName}.pdf`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+      }
+    });
+  } catch {}
+};
+
+const PORTFOLIO_DATA = {
+  name: "Sk Altamash Ali",
       email: 'skaltamashali970@gmail.com',
       location: 'Contai, West Bengal 721401, India'
     };
+
+const defaultProfile = typeof PORTFOLIO_DATA !== "undefined" ? PORTFOLIO_DATA : {
+  name: "Sk Altamash Ali",
+  role: "BCA Student & Full-Stack / ML Developer",
+  availability: "Open to Internships & Entry-Level Roles",
+  bio: "Building web applications, data tools, and practical ML systems.",
+  email: "skaltamashali970@gmail.com",
+  location: "Contai, West Bengal 721401, India"
+};
 
     const defaultProjects = [
       {
@@ -564,18 +621,16 @@
 
     // Resume Modal & Download
     document.getElementById('openResumeBtn').addEventListener('click', () => {
-      document.getElementById('resumeModal').classList.remove('hidden');
+      document.getElementById('resumeModal').classList.remove('hidden'); window.__syncBuiltInResumeModal?.(document.getElementById("resumeModal"));
     });
     document.getElementById('closeResumeModal').addEventListener('click', () => {
       document.getElementById('resumeModal').classList.add('hidden');
     });
-    document.getElementById('downloadResumeBtn').addEventListener('click', () => {
-      const p = state.profile;
-      const content = `${p.name}\n${p.role}\n${p.location} | +91 8609287613 | ${p.email}\nLinkedIn: linkedin.com/in/sk-altamash-ali-a5078a34b | GitHub: github.com/Altamash-022\n\nPROFESSIONAL SUMMARY\n${p.bio}\n\nEDUCATION\n- BCA, The Neotia University, Sarisha (Aug 2023 - Present)\n- Class XII (WBCHSE), Kishore Nagar Sachindra Siksha Sadan, Contai (2023, 74.00%)\n- Class X (WBBSE), Kishore Nagar Sachindra Siksha Sadan, Contai (2021, 76.43%)\n\nKEY PROJECTS\n` +
-        state.projects.map(pr => `- ${pr.title} (${pr.category}): ${pr.description}${pr.liveUrl ? ' [' + pr.liveUrl + ']' : ''}`).join('\n');
-      const blob = new Blob([content], { type: 'text/plain' });
+    document.getElementById('downloadResumeBtn')?.addEventListener('click', () => {
+      if (window.__downloadUploadedResumePdf?.()) return;
+      const p = window.__PORTFOLIO_DATA__ || { name: 'Sk_Altamash_Ali' };
+      const blob = new Blob([`${p.name} Resume`], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
       a.href = url;
       a.download = `${p.name.replace(/\s+/g, '_')}_Resume.txt`;
       a.click();
@@ -794,4 +849,22 @@
     });
   }
 })();
+
+
+
+
+
+
+
+window.__uploadedResumePdfUrl = null;
+window.__uploadedResumePdfName = "Sk_Altamash_Ali_Resume.pdf";
+window.__downloadUploadedResumePdf = function () {
+  if (!window.__uploadedResumePdfUrl) return false;
+  a.href = window.__uploadedResumePdfUrl;
+  a.download = window.__uploadedResumePdfName;
+  a.click();
+  return true;
+};
+
+
 

@@ -1,0 +1,90 @@
+﻿/* Targeted responsive rules for My_Portfolio (mobile, laptop, wide browser) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, video, svg, canvas, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keep #projectsGrid responsive across laptop and wide screens */
+#projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+@media (min-width: 1440px) {
+  #projectsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Modals and drawers: prevent clipping on short laptops and phones */
+#projectModal > div,
+#addProjectModal > div,
+#resumeModal > div,
+#cmdModal > div,
+#certificateModal > div,
+.custom-pin-backdrop > div {
+  max-width: min(94vw, 920px);
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+
+#cmdModal {
+  padding-top: clamp(16px, 8vh, 96px);
+  align-items: flex-start;
+}
+
+#modalImageWrap {
+  height: clamp(160px, 30vh, 272px);
+}
+
+/* Skill tabs horizontal/wrap safety on narrow viewports */
+#skillTabs {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+/* Mobile phones (<= 640px) */
+@media (max-width: 640px) {
+  #projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  #addProjectModal .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  #home {
+    padding-top: 24px;
+    padding-bottom: 32px;
+    gap: 24px;
+  }
+
+  #statProjects {
+    font-size: 1.35rem;
+  }
+
+  #certificateModal {
+    padding: 12px;
+  }
+}
+
+/* Compact laptop heights (<= 768px tall) */
+@media (max-height: 768px) {
+  #projectModal > div,
+  #addProjectModal > div,
+  #resumeModal > div,
+  #certificateModal > div {
+    max-height: 92dvh;
+  }
+}
