@@ -109,3 +109,1038 @@
     transform: none !important;
   }
 }
+
+/* >>> IOS_LIQUID_GLASS_CARDS_START */
+:root {
+  --lg-radius: 24px;
+  --lg-border-dark: rgba(255, 255, 255, 0.22);
+  --lg-border-light: rgba(255, 255, 255, 0.72);
+  --lg-sheen-x: 50%;
+  --lg-sheen-y: 0%;
+}
+
+#projectsGrid > *,
+#projectsGrid .project-card,
+#projectsGrid .custom-added-project,
+.ios-liquid-glass-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--lg-radius);
+  background:
+    radial-gradient(
+      420px circle at var(--lg-sheen-x) var(--lg-sheen-y),
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.04) 45%,
+      transparent 75%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 45%,
+      rgba(12, 16, 28, 0.62) 100%
+    );
+  backdrop-filter: blur(22px) saturate(185%) contrast(106%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) contrast(106%);
+  border: 1px solid var(--lg-border-dark);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 18px 42px -16px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(99, 102, 241, 0.08);
+  overflow: hidden;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+/* Keep interactive content above glass overlays */
+#projectsGrid > * > :not(.admin-edit-proj-btn),
+.ios-liquid-glass-card > :not(.admin-edit-proj-btn) {
+  position: relative;
+  z-index: 2;
+}
+
+#projectsGrid > * .admin-edit-proj-btn,
+#projectsGrid > * .admin-delete-proj-btn {
+  z-index: 30;
+}
+
+/* Crisp rim highlight without blocking pointer events */
+#projectsGrid > *::before,
+.ios-liquid-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(129, 140, 248, 0.28) 72%,
+    rgba(255, 255, 255, 0.36)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity 0.3s ease;
+}
+
+/* Diagonal liquid light sweep on hover */
+#projectsGrid > *::after,
+.ios-liquid-glass-card::after {
+  content: "";
+  position: absolute;
+  top: -130%;
+  left: -75%;
+  width: 58%;
+  height: 300%;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotate(24deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  opacity: 0;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+@media (hover: hover) {
+  #projectsGrid > *:hover,
+  .ios-liquid-glass-card:hover {
+    transform: translateY(-6px) scale(1.012);
+    border-color: rgba(255, 255, 255, 0.42);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.14),
+      0 28px 62px -18px rgba(0, 0, 0, 0.8),
+      0 10px 30px -10px rgba(99, 102, 241, 0.35);
+  }
+
+  #projectsGrid > *:hover::before,
+  .ios-liquid-glass-card:hover::before {
+    opacity: 1;
+  }
+
+  #projectsGrid > *:hover::after,
+  .ios-liquid-glass-card:hover::after {
+    transform: translateX(290%) rotate(24deg);
+    opacity: 1;
+  }
+}
+
+/* iOS active press feedback */
+#projectsGrid > *:active,
+.ios-liquid-glass-card:active {
+  transform: scale(0.985);
+}
+
+#projectsGrid > * img {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#projectsGrid > * .tag,
+#projectsGrid > * .badge {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Light theme polish */
+html:not(.dark) #projectsGrid > *,
+body:not(.dark) #projectsGrid > * {
+  background:
+    radial-gradient(
+      420px circle at var(--lg-sheen-x) var(--lg-sheen-y),
+      rgba(255, 255, 255, 0.85),
+      transparent 70%
+    ),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(241, 245, 249, 0.56));
+  border-color: var(--lg-border-light);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 16px 36px -16px rgba(15, 23, 42, 0.22);
+}
+
+@supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+  #projectsGrid > *,
+  .ios-liquid-glass-card {
+    background: rgba(20, 24, 36, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #projectsGrid > *,
+  #projectsGrid > *::before,
+  #projectsGrid > *::after,
+  .ios-liquid-glass-card,
+  .ios-liquid-glass-card::before,
+  .ios-liquid-glass-card::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+/* <<< IOS_LIQUID_GLASS_CARDS_END */
+/* >>> IOS_LIQUID_GLASS_TYPO_START */
+#projectsGrid > *,
+#projectsGrid .project-card,
+#projectsGrid .custom-added-project,
+.ios-liquid-glass-card {
+  color: #f4f6fb;
+}
+
+/* Headings */
+#projectsGrid > * :is(h1, h2, h3, h4, .project-title),
+.ios-liquid-glass-card :is(h1, h2, h3, h4, .project-title) {
+  color: #ffffff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.58);
+}
+
+/* Body copy and muted Tailwind text overrides */
+#projectsGrid > * :is(p, .description, .card-desc, [class*="text-zinc-"], [class*="text-slate-"], [class*="text-gray-"]),
+.ios-liquid-glass-card :is(p, .description, .card-desc, [class*="text-zinc-"], [class*="text-slate-"], [class*="text-gray-"]) {
+  color: rgba(226, 232, 240, 0.93);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+}
+
+/* Accent links and colored Tailwind utility text over glass */
+#projectsGrid > * :is(a, [class*="text-indigo-"], [class*="text-blue-"]),
+.ios-liquid-glass-card :is(a, [class*="text-indigo-"], [class*="text-blue-"]) {
+  color: #c7d2fe;
+}
+
+/* Tags, badges, and counters */
+#projectsGrid > * :is(.tag, .badge, [data-tag]),
+.ios-liquid-glass-card :is(.tag, .badge, [data-tag]) {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Hover and SVG inheritance */
+#projectsGrid > * :is(a, button):not(.admin-edit-proj-btn):not(.admin-delete-proj-btn):hover,
+.ios-liquid-glass-card :is(a, button):not(.admin-edit-proj-btn):not(.admin-delete-proj-btn):hover {
+  color: #ffffff;
+}
+
+#projectsGrid > * svg,
+.ios-liquid-glass-card svg {
+  color: currentColor;
+}
+
+/* Protect Admin Edit & Delete button colors from text overrides */
+#projectsGrid > * .admin-edit-proj-btn,
+#projectsGrid > * .admin-edit-proj-btn:hover {
+  color: #ffffff;
+  background: rgba(79, 70, 229, 0.94);
+}
+
+#projectsGrid > * .admin-delete-proj-btn,
+#projectsGrid > * .admin-delete-proj-btn:hover {
+  color: #ffffff;
+  background: rgba(220, 38, 38, 0.9);
+}
+
+/* Keyboard focus-visible ring */
+#projectsGrid > * :is(a, button, [tabindex]):focus-visible,
+.ios-liquid-glass-card :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Light theme readable contrast over frosted glass */
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) {
+  color: #0f172a;
+}
+
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) :is(h1, h2, h3, h4, .project-title) {
+  color: #090d16;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) :is(p, .description, .card-desc, [class*="text-zinc-"], [class*="text-slate-"], [class*="text-gray-"]) {
+  color: #1e293b;
+  text-shadow: none;
+}
+
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) :is(.tag, .badge, [data-tag]) {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) :is(a, [class*="text-indigo-"], [class*="text-blue-"]) {
+  color: #3730a3;
+}
+
+/* High contrast / Windows forced colors fallback */
+@media (forced-colors: active) {
+  #projectsGrid > *,
+  .ios-liquid-glass-card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+/* <<< IOS_LIQUID_GLASS_TYPO_END */
+/* >>> IOS_LIQUID_GLASS_SKILLS_START */
+#projectsGrid > * :is(.tag, .badge, [data-tag]),
+.ios-liquid-glass-card :is(.tag, .badge, [data-tag]) {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.22));
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* Alternating subtle iOS accent tints per skill pill */
+#projectsGrid > * :is(.tag, .badge, [data-tag]):nth-child(3n+2),
+.ios-liquid-glass-card :is(.tag, .badge, [data-tag]):nth-child(3n+2) {
+  color: #e0e7ff;
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.22), rgba(168, 85, 247, 0.22));
+  border-color: rgba(165, 180, 252, 0.36);
+}
+
+#projectsGrid > * :is(.tag, .badge, [data-tag]):nth-child(3n+3),
+.ios-liquid-glass-card :is(.tag, .badge, [data-tag]):nth-child(3n+3) {
+  color: #ccfbf1;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.18), rgba(56, 189, 248, 0.2));
+  border-color: rgba(94, 234, 212, 0.34);
+}
+
+#projectsGrid > * :is(.tag, .badge, [data-tag]):hover,
+.ios-liquid-glass-card :is(.tag, .badge, [data-tag]):hover {
+  transform: translateY(-1px);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px rgba(99, 102, 241, 0.32);
+}
+
+/* Light theme crisp skill pills */
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) :is(.tag, .badge, [data-tag]) {
+  color: #075985;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.88), rgba(224, 231, 255, 0.88));
+  border-color: rgba(14, 165, 233, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) :is(.tag, .badge, [data-tag]):nth-child(3n+2) {
+  color: #3730a3;
+  background: linear-gradient(135deg, rgba(224, 231, 255, 0.9), rgba(243, 232, 255, 0.9));
+  border-color: rgba(99, 102, 241, 0.28);
+}
+
+:is(html:not(.dark), body:not(.dark)) :is(#projectsGrid > *, .ios-liquid-glass-card) :is(.tag, .badge, [data-tag]):nth-child(3n+3) {
+  color: #0f766e;
+  background: linear-gradient(135deg, rgba(204, 251, 241, 0.9), rgba(224, 242, 254, 0.9));
+  border-color: rgba(20, 184, 166, 0.28);
+}
+/* <<< IOS_LIQUID_GLASS_SKILLS_END */
+
+/* >>> IOS_LIQUID_GLASS_SKILL_PILLS_FIX_START */
+#projectsGrid > * span[class*="rounded-md"][class*="bg-zinc-"],
+#projectsGrid > * :is(.tag, .badge, [data-tag]),
+.ios-liquid-glass-card span[class*="rounded-md"][class*="bg-zinc-"],
+.ios-liquid-glass-card :is(.tag, .badge, [data-tag]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 11px !important;
+  border-radius: 9999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.25 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #e0f2fe !important;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.28)) !important;
+  border: 1px solid rgba(125, 211, 252, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+#projectsGrid > * span[class*="rounded-md"][class*="bg-zinc-"]:nth-child(3n+2),
+#projectsGrid > * :is(.tag, .badge, [data-tag]):nth-child(3n+2) {
+  color: #e0e7ff !important;
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.28), rgba(168, 85, 247, 0.28)) !important;
+  border-color: rgba(165, 180, 252, 0.44) !important;
+}
+
+#projectsGrid > * span[class*="rounded-md"][class*="bg-zinc-"]:nth-child(3n+3),
+#projectsGrid > * :is(.tag, .badge, [data-tag]):nth-child(3n+3) {
+  color: #ccfbf1 !important;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.24), rgba(56, 189, 248, 0.25)) !important;
+  border-color: rgba(94, 234, 212, 0.42) !important;
+}
+
+:is(html:not(.dark), body:not(.dark)) #projectsGrid > * span[class*="rounded-md"][class*="bg-zinc-"],
+:is(html:not(.dark), body:not(.dark)) #projectsGrid > * :is(.tag, .badge, [data-tag]) {
+  color: #075985 !important;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.92), rgba(224, 231, 255, 0.92)) !important;
+  border-color: rgba(14, 165, 233, 0.34) !important;
+}
+
+:is(html:not(.dark), body:not(.dark)) #projectsGrid > * span[class*="rounded-md"][class*="bg-zinc-"]:nth-child(3n+2),
+:is(html:not(.dark), body:not(.dark)) #projectsGrid > * :is(.tag, .badge, [data-tag]):nth-child(3n+2) {
+  color: #3730a3 !important;
+  background: linear-gradient(135deg, rgba(224, 231, 255, 0.92), rgba(243, 232, 255, 0.92)) !important;
+  border-color: rgba(99, 102, 241, 0.32) !important;
+}
+
+:is(html:not(.dark), body:not(.dark)) #projectsGrid > * span[class*="rounded-md"][class*="bg-zinc-"]:nth-child(3n+3),
+:is(html:not(.dark), body:not(.dark)) #projectsGrid > * :is(.tag, .badge, [data-tag]):nth-child(3n+3) {
+  color: #0f766e !important;
+  background: linear-gradient(135deg, rgba(204, 251, 241, 0.92), rgba(224, 242, 254, 0.92)) !important;
+  border-color: rgba(20, 184, 166, 0.32) !important;
+}
+/* <<< IOS_LIQUID_GLASS_SKILL_PILLS_FIX_END */
+
+/* >>> NORMAL_CAPABILITY_SKILLS_START */
+#skillBarsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+#skillBarsContainer .cap-skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(24, 24, 27, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#skillBarsContainer .cap-skill-card:hover {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(30, 34, 45, 0.78);
+}
+
+#skillBarsContainer .cap-skill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#skillBarsContainer .cap-skill-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#skillBarsContainer .cap-skill-logo {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+#skillBarsContainer .cap-skill-logo img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
+}
+
+#skillBarsContainer .cap-skill-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#skillBarsContainer .cap-skill-tier {
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+#skillBarsContainer .cap-skill-proof {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+html:not(.dark) #skillBarsContainer .cap-skill-card,
+body:not(.dark) #skillBarsContainer .cap-skill-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html:not(.dark) #skillBarsContainer .cap-skill-card:hover,
+body:not(.dark) #skillBarsContainer .cap-skill-card:hover {
+  border-color: rgba(15, 23, 42, 0.22);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+html:not(.dark) #skillBarsContainer .cap-skill-logo,
+body:not(.dark) #skillBarsContainer .cap-skill-logo {
+  color: #334155;
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html:not(.dark) #skillBarsContainer .cap-skill-name,
+body:not(.dark) #skillBarsContainer .cap-skill-name {
+  color: #0f172a;
+}
+
+html:not(.dark) #skillBarsContainer .cap-skill-tier,
+body:not(.dark) #skillBarsContainer .cap-skill-tier {
+  color: #334155;
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html:not(.dark) #skillBarsContainer .cap-skill-proof,
+body:not(.dark) #skillBarsContainer .cap-skill-proof {
+  color: #475569;
+}
+
+#skillBarsContainer > [data-cap-injected="1"] { display: contents; }
+/* <<< NORMAL_CAPABILITY_SKILLS_END */
+
+/* >>> PER_SKILL_DELETE_START */
+#skillBarsContainer .cap-skill-card.has-admin-close .cap-skill-head {
+  padding-right: 0;
+}
+
+#skillBarsContainer .cap-skill-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+#skillBarsContainer .cap-skill-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #e2e8f0;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+}
+
+#skillBarsContainer .cap-skill-name {
+  color: inherit !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: break-word;
+}
+
+/* Light theme (matches screenshot cards) */
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-item {
+  color: #0f172a;
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(2, 132, 199, 0.24);
+}
+
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-item .cap-skill-name {
+  color: #0f172a !important;
+}
+
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-logo {
+  color: #0f172a;
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+#skillBarsContainer .cap-skill-item-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-left: 2px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(239, 68, 68, 0.18);
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#skillBarsContainer .cap-skill-item-del:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+/* <<< PER_SKILL_DELETE_END */
+
+/* >>> LIQUID_NO_FROST_SKILLS_START */
+#skillBarsContainer .cap-skill-card,
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-card {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.72) 48%, rgba(226, 232, 240, 0.94) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 24px -14px rgba(15, 23, 42, 0.28) !important;
+  color: #0f172a !important;
+}
+
+:is(html.dark, body.dark) #skillBarsContainer .cap-skill-card {
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(56, 189, 248, 0.22) 0%, rgba(30, 41, 59, 0.94) 55%, rgba(15, 23, 42, 0.98) 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 26px -14px rgba(0, 0, 0, 0.75) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Liquid skill pill (no frost blur) */
+#skillBarsContainer .cap-skill-item,
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-item {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.92), rgba(224, 231, 255, 0.92)) !important;
+  border: 1px solid rgba(2, 132, 199, 0.28) !important;
+  color: #0c4a6e !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+:is(html.dark, body.dark) #skillBarsContainer .cap-skill-item {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.26), rgba(99, 102, 241, 0.28)) !important;
+  border: 1px solid rgba(125, 211, 252, 0.34) !important;
+  color: #e0f2fe !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Tier badge & proof text contrast */
+#skillBarsContainer .cap-skill-tier,
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-tier {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(100, 116, 139, 0.28) !important;
+  color: #1e293b !important;
+}
+
+:is(html.dark, body.dark) #skillBarsContainer .cap-skill-tier {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+  color: #cbd5e1 !important;
+}
+
+#skillBarsContainer .cap-skill-proof,
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-proof {
+  color: #334155 !important;
+}
+
+:is(html.dark, body.dark) #skillBarsContainer .cap-skill-proof {
+  color: #cbd5e1 !important;
+}
+
+#skillBarsContainer .cap-skill-logo,
+:is(html:not(.dark), body:not(.dark)) #skillBarsContainer .cap-skill-logo {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+:is(html.dark, body.dark) #skillBarsContainer .cap-skill-logo {
+  background: #0f172a !important;
+  border: 1px solid rgba(148, 163, 184, 0.26) !important;
+  color: #e2e8f0 !important;
+}
+/* <<< LIQUID_NO_FROST_SKILLS_END */
+
+/* >>> PROJECT_SKILL_MATRIX_START */
+.psm-radar-hidden {
+  display: none !important;
+}
+
+.psm-host-clean,
+.psm-host-clean:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#projectSkillMatrix {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 230px;
+  margin: 0 0 14px 0;
+  padding: 16px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    radial-gradient(125% 95% at 12% 0%, rgba(56, 189, 248, 0.22) 0%, rgba(30, 41, 59, 0.94) 55%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 26px -14px rgba(0, 0, 0, 0.72);
+  color: #f1f5f9;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+#projectSkillMatrix .psm-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#projectSkillMatrix .psm-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+#projectSkillMatrix .psm-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+#projectSkillMatrix .psm-count {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.24);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  color: #e0f2fe;
+  white-space: nowrap;
+}
+
+#projectSkillMatrix .psm-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#projectSkillMatrix :is(.psm-toggle, .psm-reset, .psm-copy) {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+#projectSkillMatrix :is(.psm-toggle, .psm-reset, .psm-copy):hover {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+#projectSkillMatrix .psm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#projectSkillMatrix .psm-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.2));
+  color: #e0f2fe;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+#projectSkillMatrix .psm-pill:hover,
+#projectSkillMatrix .psm-pill.is-active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.45), rgba(99, 102, 241, 0.48));
+  border-color: #7dd3fc;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+#projectSkillMatrix .psm-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 2px 3px 2px 0;
+}
+
+#projectSkillMatrix.is-expanded .psm-mini-list {
+  max-height: 170px;
+}
+
+#projectSkillMatrix .psm-row {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  background:
+    radial-gradient(120% 100% at 8% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(15, 23, 42, 0.88) 74%);
+  color: #f1f5f9;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+#projectSkillMatrix .psm-row:hover,
+#projectSkillMatrix .psm-row.is-selected {
+  border-color: #38bdf8;
+  background:
+    radial-gradient(120% 100% at 8% 0%, rgba(56, 189, 248, 0.3) 0%, rgba(30, 41, 59, 0.94) 76%);
+  transform: translateX(2px);
+}
+
+#projectSkillMatrix .psm-row.is-dim {
+  opacity: 0.45;
+}
+
+#projectSkillMatrix .psm-row-name {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#projectSkillMatrix .psm-row-meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+#projectSkillMatrix .psm-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding-bottom: 0;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, padding-bottom 0.22s ease;
+}
+
+#projectSkillMatrix.is-expanded .psm-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  padding-bottom: 6px;
+}
+
+#projectSkillMatrix .psm-drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+#projectSkillMatrix .psm-detail-card {
+  margin-top: 4px;
+  margin-bottom: 2px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+
+#projectSkillMatrix .psm-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+#projectSkillMatrix .psm-detail-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+#projectSkillMatrix .psm-detail-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#projectSkillMatrix .psm-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+#projectSkillMatrix .psm-link:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+#projectSkillMatrix .psm-close {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+#projectSkillMatrix .psm-close:hover {
+  color: #ffffff;
+}
+
+#projectSkillMatrix .psm-detail-note {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+#projectSkillMatrix .psm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#projectSkillMatrix .psm-tag {
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.22);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  color: #e0f2fe;
+}
+
+#projectSkillMatrix .psm-tag.is-hit {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+#projectSkillMatrix :is(button, a):focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+#skillBarsContainer .cap-skill-card.is-matrix-sync {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45) !important;
+}
+
+:is(html.light, body.light) #projectSkillMatrix {
+  background:
+    radial-gradient(125% 95% at 12% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.8) 52%, rgba(226, 232, 240, 0.96) 100%);
+  border-color: rgba(148, 163, 184, 0.38);
+  color: #0f172a;
+}
+
+:is(html.light, body.light) #projectSkillMatrix :is(.psm-title, .psm-detail-title, .psm-row-name) {
+  color: #0f172a;
+}
+
+:is(html.light, body.light) #projectSkillMatrix .psm-row {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+:is(html.light, body.light) #projectSkillMatrix .psm-detail-card {
+  background: #f8fafc;
+  border-color: #0284c7;
+}
+
+@media (max-width: 640px) {
+  #projectSkillMatrix {
+    padding: 13px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+  }
+  #projectSkillMatrix.is-expanded .psm-mini-list {
+    max-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #projectSkillMatrix,
+  #projectSkillMatrix .psm-drawer,
+  #projectSkillMatrix .psm-row,
+  #projectSkillMatrix .psm-pill {
+    transition: none !important;
+  }
+}
+/* <<< PROJECT_SKILL_MATRIX_END */
+
