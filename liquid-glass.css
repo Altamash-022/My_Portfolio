@@ -1144,3 +1144,636 @@ body:not(.dark) #skillBarsContainer .cap-skill-proof {
 }
 /* <<< PROJECT_SKILL_MATRIX_END */
 
+/* >>> CERT_WHITE_LIQUID_START */
+#certAdminBar {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#certAddNewBtn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 16px -10px rgba(15, 23, 42, 0.35);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#certAddNewBtn:hover {
+  transform: translateY(-1px);
+  border-color: #0284c7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 10px 20px -12px rgba(2, 132, 199, 0.45);
+}
+
+#certAddNewBtn:focus-visible,
+.cert-custom-del:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+[data-cert-card],
+.cert-card,
+.certificate-card,
+#certificatesGrid > div,
+#certificationsGrid > div {
+  position: relative;
+  border-radius: 16px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    radial-gradient(130% 95% at 10% 0%, rgba(255, 255, 255, 0.99) 0%, rgba(241, 245, 249, 0.95) 58%, rgba(226, 232, 240, 0.97) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 12px 26px -14px rgba(15, 23, 42, 0.28) !important;
+  color: #0f172a !important;
+}
+
+[data-cert-card] :is(h1, h2, h3, h4, .cert-title, .certificate-title),
+.cert-card :is(h1, h2, h3, h4, .cert-title),
+.certificate-card :is(h1, h2, h3, h4, .cert-title) {
+  color: #0f172a !important;
+}
+
+[data-cert-card] :is(p, span, small, .cert-meta, .cert-issuer),
+.cert-card :is(p, span, small, .cert-meta),
+.certificate-card :is(p, span, small, .cert-meta) {
+  color: #334155 !important;
+}
+
+.cert-custom-del {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  color: #b91c1c;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 6;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.cert-custom-del:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.cert-media-box {
+  width: 100%;
+  height: 185px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.cert-media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cert-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #ffffff;
+}
+
+.cert-open-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0369a1;
+  text-decoration: none;
+}
+
+.cert-open-link:hover {
+  text-decoration: underline;
+  color: #0c4a6e;
+}
+/* <<< CERT_WHITE_LIQUID_END */
+
+/* >>> EXP_SECTION_LIQUID_START */
+#expAdminBar {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#expAddBtn,
+#expRestoreBtn,
+.exp-card-edit-btn,
+.exp-card-del-btn {
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+#expAddBtn {
+  padding: 8px 15px;
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.32));
+  color: #f8fafc;
+}
+
+#expAddBtn:hover {
+  transform: translateY(-1px);
+  border-color: #7dd3fc;
+}
+
+#expRestoreBtn {
+  display: none;
+  padding: 8px 13px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+}
+
+#expRestoreBtn:hover {
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+.exp-card-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.exp-card-edit-btn {
+  padding: 4px 11px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  background: rgba(14, 165, 233, 0.18);
+  color: #e0f2fe;
+}
+
+.exp-card-edit-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.exp-card-del-btn {
+  padding: 4px 10px;
+  border: 1px solid rgba(248, 113, 113, 0.42);
+  background: rgba(185, 28, 28, 0.24);
+  color: #fecaca;
+}
+
+.exp-card-del-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+[data-exp-card],
+.exp-card,
+.experience-card {
+  position: relative;
+  border-radius: 16px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    radial-gradient(125% 95% at 12% 0%, rgba(56, 189, 248, 0.2) 0%, rgba(30, 41, 59, 0.94) 56%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  color: #f1f5f9;
+}
+
+.exp-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.exp-favicon-badge {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.exp-favicon-badge img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.exp-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.exp-meta-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  color: #e0f2fe;
+}
+
+.exp-highlights-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.exp-skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.exp-skill-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.22);
+  border: 1px solid rgba(165, 180, 252, 0.35);
+  color: #e0e7ff;
+}
+
+#expEditorModal :is(button, input, select, textarea):focus-visible,
+#expAdminBar button:focus-visible,
+.exp-card-actions button:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+:is(html.light, body.light) [data-exp-card],
+:is(html.light, body.light) .exp-card,
+:is(html.light, body.light) .experience-card {
+  background:
+    radial-gradient(125% 95% at 12% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.78) 56%, rgba(226, 232, 240, 0.96) 100%);
+  border-color: rgba(148, 163, 184, 0.36);
+  color: #0f172a;
+}
+
+:is(html.light, body.light) .exp-highlights-list {
+  color: #334155;
+}
+
+:is(html.light, body.light) .exp-meta-pill {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+:is(html.light, body.light) .exp-skill-chip {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+  color: #3730a3;
+}
+
+:is(html.light, body.light) #expAddBtn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.22);
+}
+
+:is(html.light, body.light) #expRestoreBtn {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.22);
+}
+/* <<< EXP_SECTION_LIQUID_END */
+
+/* >>> JOURNEY_10_OF_10_START */
+#contact {
+  position: relative;
+  clear: both;
+}
+
+#contact .exp-card-actions,
+#contact .exp-legacy-actions,
+#contact #expAdminBar,
+#contact #expCustomHost {
+  display: none !important;
+}
+
+#journey .exp-top-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+#journey .exp-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+#journey .exp-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+#journey #expAdminBar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+body.admin-unlocked #journey #expAdminBar,
+body.admin-mode #journey #expAdminBar,
+body[data-admin-unlocked="true"] #journey #expAdminBar {
+  display: inline-flex;
+}
+
+body:not(.admin-unlocked):not(.admin-mode):not([data-admin-unlocked="true"]) #journey #expAdminBar,
+body:not(.admin-unlocked):not(.admin-mode):not([data-admin-unlocked="true"]) #journey .exp-card-actions,
+body:not(.admin-unlocked):not(.admin-mode):not([data-admin-unlocked="true"]) #journey .exp-legacy-actions {
+  display: none !important;
+}
+
+#journey #expAddBtn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(159, 18, 57, 0.56));
+  color: #fff1f2;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#journey #expRestoreBtn {
+  display: none;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#journey [data-exp-card],
+#journey .exp-card,
+#journey .experience-card,
+#journey .education-card,
+#journey [data-exp-key] {
+  position: relative;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(15, 23, 42, 0.42) 55%, rgba(76, 5, 25, 0.16) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 14px 32px -18px rgba(0, 0, 0, 0.65) !important;
+}
+
+#journey :is(header, nav, [role='tablist'], .exp-top-header, .exp-heading-group) .exp-card-actions,
+#journey :is(header, nav, [role='tablist'], .exp-top-header, .exp-heading-group) .exp-legacy-actions {
+  display: none !important;
+}
+
+#journey .exp-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+#journey .exp-card-edit-btn {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  background: rgba(14, 165, 233, 0.16);
+  color: #e0f2fe;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#journey .exp-card-del-btn {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(190, 18, 60, 0.22);
+  color: #fecdd3;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:is(html.light, body.light) #journey [data-exp-card],
+:is(html.light, body.light) #journey .exp-card,
+:is(html.light, body.light) #journey .experience-card,
+:is(html.light, body.light) #journey .education-card,
+:is(html.light, body.light) #journey [data-exp-key] {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(241, 245, 249, 0.56) 100%) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+/* <<< JOURNEY_10_OF_10_END */
+
+/* >>> EXP_ADMIN_BAR_VISIBILITY_FIX_START */
+#journey .exp-top-header {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+}
+
+#journey .exp-header-actions {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 10px;
+}
+
+#journey #expAdminBar[data-unlocked="true"],
+body.admin-unlocked #journey #expAdminBar,
+body.admin-mode #journey #expAdminBar,
+body[data-admin-unlocked="true"] #journey #expAdminBar {
+display: inline-flex !important;
+visibility: visible !important;
+opacity: 1 !important;
+}
+
+#journey #expAdminBar:not([data-unlocked="true"]) {
+display: none;
+}
+/* <<< EXP_ADMIN_BAR_VISIBILITY_FIX_END */
+
+/* >>> CONTACT_REAL_ICONS_START */
+#contact .contact-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+}
+
+#contact .contact-icon-badge[data-contact-icon="phone"] {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(134, 239, 172, 0.3);
+}
+
+#contact .contact-icon-badge[data-contact-icon="location"] {
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(253, 164, 175, 0.3);
+}
+
+#contact .contact-icon-badge svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+#contact .contact-label-with-icon {
+  display: inline-flex;
+  align-items: center;
+}
+/* <<< CONTACT_REAL_ICONS_END */
+
+/* >>> CONTACT_FORM_LIQUID_GLASS_START */
+#contact form,
+#contact .contact-form-card,
+#contact [class*="contact-form"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.075) 0%, rgba(15, 23, 42, 0.46) 52%, rgba(136, 19, 55, 0.18) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 18px 40px -20px rgba(0, 0, 0, 0.72) !important;
+  color: #f8fafc !important;
+}
+
+#contact form label {
+  color: #f1f5f9 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+
+#contact form input,
+#contact form select,
+#contact form textarea {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(9, 13, 26, 0.58) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #f8fafc !important;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#contact form input::placeholder,
+#contact form textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+#contact form input:focus,
+#contact form select:focus,
+#contact form textarea:focus {
+  outline: none !important;
+  background: rgba(15, 23, 42, 0.76) !important;
+  border-color: rgba(251, 113, 133, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2) !important;
+}
+
+#contact form select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+#contact form button[type="submit"],
+#contact form .submit-btn {
+  background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%) !important;
+  border: 1px solid rgba(254, 205, 211, 0.35) !important;
+  color: #fff1f2 !important;
+  box-shadow: 0 10px 24px -10px rgba(225, 29, 72, 0.75) !important;
+}
+
+#contact form button[type="submit"]:hover,
+#contact form .submit-btn:hover {
+  background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%) !important;
+}
+
+:is(html.light, body.light) #contact form,
+:is(html.light, body.light) #contact .contact-form-card,
+:is(html.light, body.light) #contact [class*="contact-form"] {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.62) 100%) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+
+:is(html.light, body.light) #contact form label {
+  color: #0f172a !important;
+}
+
+:is(html.light, body.light) #contact form input,
+:is(html.light, body.light) #contact form select,
+:is(html.light, body.light) #contact form textarea {
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+/* <<< CONTACT_FORM_LIQUID_GLASS_END */
+
